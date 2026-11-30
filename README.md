@@ -1,6 +1,6 @@
 # 🌐 3D ULPIN / 3D Cadastre & Vertical Property Mapping System!
 
-> **Next-Generation Volumetric Cadastre, 3D Land Parcel Identification (ULPIN), Subsurface Utilities & Solar Shadow Analysis Platform**
+> **Volumetric Cadastre, 3D Land Parcel Identification (ULPIN), Subsurface Utilities & Solar Shadow Analysis Platform**
 
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI%200.109+-009688.svg?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite-61DAFB.svg?style=flat&logo=react&logoColor=black)](https://react.dev)
