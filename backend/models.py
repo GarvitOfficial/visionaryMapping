@@ -3,6 +3,22 @@ from sqlalchemy import Column, Integer, String, Float, Boolean, Text, DateTime, 
 from sqlalchemy.orm import relationship
 from database import Base
 
+
+class Floor(Base):
+    __tablename__ = "floors"
+
+    id = Column(String, primary_key=True, index=True)
+    building_id = Column(String, ForeignKey("buildings.id"), nullable=False)
+    floor_number = Column(Integer, nullable=False) # e.g. 0 for Ground, 1, 2, ...
+    floor_name = Column(String, nullable=False) # Ground Floor, Floor 1, etc.
+    elevation = Column(Float, default=0.0) # elevation relative to ground level (meters)
+    height = Column(Float, default=3.5) # height of floor (meters)
+    source = Column(String, default="OSM_Derived")
+    status = Column(String, default="ESTIMATED") # ESTIMATED, VERIFIED, DERIVED
+    geometry_json = Column(Text, nullable=True) # GeoJSON for floor polygon
+
+    building = relationship("Building", back_populates="floors")
+    units = relationship("SpaceUnit", back_populates="floor", cascade="all, delete-orphan")
 class Building(Base):
     __tablename__ = "buildings"
 
@@ -30,22 +46,6 @@ class Building(Base):
     routes = relationship("AccessRoute", back_populates="building", cascade="all, delete-orphan")
     utilities = relationship("Utility", back_populates="building", cascade="all, delete-orphan")
 
-
-class Floor(Base):
-    __tablename__ = "floors"
-
-    id = Column(String, primary_key=True, index=True)
-    building_id = Column(String, ForeignKey("buildings.id"), nullable=False)
-    floor_number = Column(Integer, nullable=False) # e.g. 0 for Ground, 1, 2, ...
-    floor_name = Column(String, nullable=False) # Ground Floor, Floor 1, etc.
-    elevation = Column(Float, default=0.0) # elevation relative to ground level (meters)
-    height = Column(Float, default=3.5) # height of floor (meters)
-    source = Column(String, default="OSM_Derived")
-    status = Column(String, default="ESTIMATED") # ESTIMATED, VERIFIED, DERIVED
-    geometry_json = Column(Text, nullable=True) # GeoJSON for floor polygon
-
-    building = relationship("Building", back_populates="floors")
-    units = relationship("SpaceUnit", back_populates="floor", cascade="all, delete-orphan")
 
 
 class SpaceUnit(Base):
